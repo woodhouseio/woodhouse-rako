@@ -1,0 +1,49 @@
+{
+  "id": "woodhouse-rako",
+  "name": "Rako",
+  "kind": "bridge",
+  "description": "Bridge Rako lighting (RA, RTC, WA and WTC bridges) into Woodhouse: one device per room, with scene control and a light per channel.",
+  "core_api": ">=2.0 <3",
+  "permissions": {
+    "network": "host",
+    "devices": []
+  },
+  "config_schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "host": {
+        "title": "Rako bridge addresses",
+        "description": "Optional. IPv4 addresses of Rako bridges, used in addition to broadcast discovery. Useful when a bridge is on another subnet or does not answer broadcasts.",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "title": "Bridge IPv4 address",
+          "format": "ipv4",
+          "pattern": "^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])$"
+        },
+        "uniqueItems": true,
+        "default": []
+      },
+      "read_only": {
+        "title": "Read-only",
+        "description": "Publish state but refuse every control command. Useful while testing alongside an existing system.",
+        "type": "boolean",
+        "default": false
+      },
+      "debug": {
+        "title": "Debug logging",
+        "description": "Log extra detail, including every status frame, for troubleshooting.",
+        "type": "boolean",
+        "default": false
+      }
+    }
+  },
+  "companions": [],
+  "discover": {
+    "usb": [],
+    "mdns": [],
+    "ssdp": []
+  }
+}
