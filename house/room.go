@@ -14,7 +14,7 @@ import (
 	"github.com/jimjibone/wh/v2/bridges/services"
 	"github.com/jimjibone/wh/v2/types"
 	clientsapi "github.com/jimjibone/woodhouse-api/go/v2/clients"
-	"github.com/jimjibone/woodhouse-rako/rako"
+	"github.com/woodhouseio/woodhouse-rako/rako"
 )
 
 // actionTimeout bounds one user-initiated command (Client.Send already waits

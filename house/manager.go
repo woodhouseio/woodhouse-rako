@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/jimjibone/log"
-	"github.com/jimjibone/woodhouse-rako/rako"
+	"github.com/woodhouseio/woodhouse-rako/rako"
 )
 
 const (

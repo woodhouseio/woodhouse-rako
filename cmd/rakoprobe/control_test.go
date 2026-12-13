@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/jimjibone/woodhouse-rako/rako"
+	"github.com/woodhouseio/woodhouse-rako/rako"
 )
 
 const testXML = `<?xml version="1.0" encoding="UTF-8"?>

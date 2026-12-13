@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jimjibone/woodhouse-rako/rako"
+	"github.com/woodhouseio/woodhouse-rako/rako"
 )
 
 type controlFlags struct {

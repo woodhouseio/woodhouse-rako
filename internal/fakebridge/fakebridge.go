@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/jimjibone/woodhouse-rako/rako"
+	"github.com/woodhouseio/woodhouse-rako/rako"
 )
 
 // DefaultXML is a one-room configuration.

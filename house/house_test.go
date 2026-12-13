@@ -14,8 +14,8 @@ import (
 	"github.com/jimjibone/wh/v2/bridges/services"
 	clientsapi "github.com/jimjibone/woodhouse-api/go/v2/clients"
 	"github.com/jimjibone/woodhouse-api/values"
-	"github.com/jimjibone/woodhouse-rako/internal/fakebridge"
-	"github.com/jimjibone/woodhouse-rako/rako"
+	"github.com/woodhouseio/woodhouse-rako/internal/fakebridge"
+	"github.com/woodhouseio/woodhouse-rako/rako"
 )
 
 // Device IDs of the test configuration: bridge MAC 00:00:5E:00:53:01.

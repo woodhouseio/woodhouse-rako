@@ -22,11 +22,27 @@ another IP address keeps its devices.
 | Flag | Meaning |
 |---|---|
 | `--store` | config storage directory (required) |
-| `--addr` | woodhouse-core address (required) |
-| `--id` | bridge ID, default `rako` |
+| `--addr` | woodhouse-core address (required unless `WOODHOUSE_CORE_ADDR` is set) |
+| `--id` | bridge ID, default `$WOODHOUSE_CLIENT_ID`, else `rako` |
 | `--host` | bridge IP address, repeatable; used in addition to discovery |
 | `--read-only` | publish state but refuse every control command |
 | `--debug` | debug logging, including every status frame |
+
+### Installing from Woodhouse
+
+woodhouse-core can install this bridge as a container from its client store,
+and asks for the settings in `woodhouse-client.json` (`config_schema`). Inside
+the container the bridge reads its configuration from the environment:
+
+| Variable | Meaning |
+|---|---|
+| `WOODHOUSE_CORE_ADDR` | core address, e.g. `unix:///run/woodhouse/core.sock`; used when `--addr` is not given |
+| `WOODHOUSE_CLIENT_ID` | bridge ID; used when `--id` is not given |
+| `WOODHOUSE_PAIR_TOKEN_FILE` | file holding the install token, so the bridge pairs without a manual comparison |
+| `WOODHOUSE_CLIENT_CONFIG` | JSON of the settings entered at install: `host` (array of bridge IPv4 addresses), `read_only` (bool) and `debug` (bool) |
+
+A flag set on the command line wins over `WOODHOUSE_CLIENT_CONFIG`, which wins
+over the built-in default.
 
 Bridges are also found by a `DXH` broadcast every 5 minutes (best effort).
 
@@ -86,6 +102,6 @@ Protocol notes are in NOTES.md.
 
 Releases (tags `v*`) are published to `ghcr.io/woodhouseio/woodhouse-rako:<version>` (linux/amd64 and linux/arm64, `FROM scratch`, non-root uid 65532). The client manifest (`woodhouse-client.json`) is embedded as the OCI label `io.woodhouse.client`.
 
-- The store directory is `/data` (default `--store /data`); mount a volume there. `--addr` must be supplied.
+- The store directory is `/data` (default `--store /data`); mount a volume there. `--addr` or `WOODHOUSE_CORE_ADDR` must be supplied.
 - Host networking is required: discovery is a UDP broadcast and the bridge binds UDP 9761 for status broadcasts (`--network host`). Only one process per host can hold UDP 9761.
 - Local build: `task image` builds on the Linux host named by `IMAGE_HOST` in `.env` (rsync, cross-compile, rootless podman via `nix shell`; no push).

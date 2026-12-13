@@ -14,7 +14,7 @@ import (
 
 	"github.com/jimjibone/log"
 	"github.com/jimjibone/wh/v2/bridges"
-	"github.com/jimjibone/woodhouse-rako/rako"
+	"github.com/woodhouseio/woodhouse-rako/rako"
 )
 
 const (
