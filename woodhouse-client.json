@@ -6,7 +6,10 @@
   "core_api": ">=2.0 <3",
   "permissions": {
     "network": "host",
-    "devices": []
+    "devices": [],
+    "ports": [
+      { "protocol": "udp", "port": 9761, "description": "Replies from Rako bridges" }
+    ]
   },
   "config_schema": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
